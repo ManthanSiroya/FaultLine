@@ -1,0 +1,144 @@
+@import "tailwindcss";
+
+@custom-variant dark (&:where(.dark, .dark *));
+
+@theme inline {
+  --font-sans: var(--font-sans), "Inter", ui-sans-serif, system-ui, -apple-system, sans-serif;
+  --font-mono: var(--font-mono), "JetBrains Mono", ui-monospace, SFMono-Regular, Menlo, monospace;
+
+  --color-canvas: var(--fl-canvas);
+  --color-panel: var(--fl-panel);
+  --color-surface: var(--fl-surface);
+  --color-line: var(--fl-border);
+  --color-ink: var(--fl-text-primary);
+  --color-ink-muted: var(--fl-text-secondary);
+  --color-accent: var(--fl-accent);
+  --color-accent-hover: var(--fl-accent-hover);
+}
+
+:root {
+  color-scheme: light;
+  --fl-canvas: #f8fafc;
+  --fl-panel: rgba(255, 255, 255, 0.82);
+  --fl-surface: #f1f5f9;
+  --fl-border: #e2e8f0;
+  --fl-text-primary: #0f172a;
+  --fl-text-secondary: #475569;
+  --fl-accent: #0284c7;
+  --fl-accent-hover: #0369a1;
+  --fl-scrollbar-thumb: rgba(15, 23, 42, 0.16);
+  --fl-scrollbar-thumb-hover: rgba(15, 23, 42, 0.28);
+}
+
+.dark {
+  color-scheme: dark;
+  --fl-canvas: #09090b;
+  --fl-panel: #111114;
+  --fl-surface: #18181b;
+  --fl-border: rgba(255, 255, 255, 0.08);
+  --fl-text-primary: #f4f4f5;
+  --fl-text-secondary: #a1a1aa;
+  --fl-accent: #06b6d4;
+  --fl-accent-hover: #22d3ee;
+  --fl-scrollbar-thumb: rgba(255, 255, 255, 0.12);
+  --fl-scrollbar-thumb-hover: rgba(255, 255, 255, 0.22);
+}
+
+html,
+body {
+  height: 100%;
+  background-color: var(--fl-canvas);
+  color: var(--fl-text-primary);
+  font-feature-settings: "cv02", "cv03", "cv04", "cv11";
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+}
+
+.surface-frosted {
+  background-color: var(--fl-panel);
+  backdrop-filter: blur(12px);
+  -webkit-backdrop-filter: blur(12px);
+}
+
+.subtle-grid-bg {
+  background-image:
+    linear-gradient(to right, rgba(15, 23, 42, 0.03) 1px, transparent 1px),
+    linear-gradient(to bottom, rgba(15, 23, 42, 0.03) 1px, transparent 1px);
+  background-size: 24px 24px;
+}
+
+.dark .subtle-grid-bg {
+  background-image:
+    linear-gradient(to right, rgba(255, 255, 255, 0.025) 1px, transparent 1px),
+    linear-gradient(to bottom, rgba(255, 255, 255, 0.025) 1px, transparent 1px);
+}
+
+/* Thin crisp scrollbars across workspace panels */
+* {
+  scrollbar-width: thin;
+  scrollbar-color: var(--fl-scrollbar-thumb) transparent;
+}
+
+*::-webkit-scrollbar {
+  width: 6px;
+  height: 6px;
+}
+
+*::-webkit-scrollbar-track {
+  background: transparent;
+}
+
+*::-webkit-scrollbar-thumb {
+  background-color: var(--fl-scrollbar-thumb);
+  border-radius: 9999px;
+}
+
+*::-webkit-scrollbar-thumb:hover {
+  background-color: var(--fl-scrollbar-thumb-hover);
+}
+
+/* ATS / PDF report print styles */
+@media print {
+  @page {
+    margin: 12mm;
+  }
+
+  html,
+  body {
+    height: auto !important;
+    overflow: visible !important;
+    background: #ffffff !important;
+    color: #0f172a !important;
+    color-scheme: light !important;
+  }
+
+  .dark,
+  .dark body {
+    background: #ffffff !important;
+    color: #0f172a !important;
+  }
+
+  .surface-frosted,
+  .subtle-grid-bg {
+    background: #ffffff !important;
+    background-image: none !important;
+    backdrop-filter: none !important;
+    -webkit-backdrop-filter: none !important;
+  }
+
+  .print-container {
+    height: auto !important;
+    overflow: visible !important;
+    max-width: none !important;
+    padding: 0 !important;
+  }
+
+  .print-card {
+    break-inside: avoid;
+    page-break-inside: avoid;
+    box-shadow: none !important;
+    border-color: #cbd5e1 !important;
+    background: #ffffff !important;
+    color: #0f172a !important;
+  }
+}
