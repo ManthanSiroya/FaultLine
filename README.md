@@ -43,9 +43,3 @@ npm run typecheck  # Run tsc --noEmit
 npm run build      # Create production build
 npm run start      # Serve production build
 ```
-
-## Vercel Deployment
-
-1. Push the repository to GitHub and import it into Vercel.
-2. Add `GEMINI_API_KEY` (and optional `GEMINI_MODEL`, `GITHUB_TOKEN`) in Project Settings → Environment Variables.
-3. Deploy — AI API routes export `maxDuration = 60` for reliable serverless execution.
